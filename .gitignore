@@ -1,0 +1,16 @@
+# Python & Editor files
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+.env
+.vscode/
+.idea/
+
+# Raw Google Forms dataset
+data_for_ai_project.xlsx
+
+# College report, slides, and personal notes/info
+project_report.md
+presentation_slides.md

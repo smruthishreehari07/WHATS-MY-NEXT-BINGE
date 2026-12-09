@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's My Next Binge? | ML Movie & Series Recommendation Engine</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-gradients">
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-blue"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                <h1>What's My Next <span>Binge?</span></h1>
+            </div>
+        </header>
+
+        <!-- Main Card -->
+        <section class="glass-card">
+            <!-- Tabs -->
+            <div class="tab-control">
+                <button class="tab-btn active" id="tab-detailed" onclick="switchTab('detailed')">
+                    <i class="fa-solid fa-sliders"></i> Detailed Search
+                </button>
+                <button class="tab-btn" id="tab-quick" onclick="switchTab('quick')">
+                    <i class="fa-solid fa-bolt"></i> Quick Recommend
+                </button>
+            </div>
+
+            <!-- Form -->
+            <form id="recommendation-form" onsubmit="submitForm(event)">
+                <!-- Age Group (Shared) -->
+                <div class="form-group">
+                    <label for="age-group"><i class="fa-solid fa-circle-user icon-prefix"></i> What is your age group?</label>
+                    <select id="age-group" name="age_group" required>
+                        <option value="" disabled selected>Select your age group...</option>
+                        <option value="under 14">Under 14 years</option>
+                        <option value="14-18">14 - 18 years</option>
+                        <option value="18-30">18 - 30 years</option>
+                        <option value="30-60">30 - 60 years</option>
+                        <option value="above 60">Above 60 years</option>
+                    </select>
+                </div>
+
+                <!-- Detailed Fields Container -->
+                <div id="detailed-fields-container">
+                    <div class="form-row">
+                        <!-- Genres (Multi-select) -->
+                        <div class="form-group col-6">
+                            <label><i class="fa-solid fa-masks-theater icon-prefix"></i> Preferred Genres</label>
+                            <div class="custom-multiselect" id="genre-multiselect">
+                                <div class="select-box" onclick="toggleDropdown('genre-dropdown')">
+                                    <div class="selected-text" id="genre-selected-text">Select Genres...</div>
+                                    <i class="fa-solid fa-chevron-down caret"></i>
+                                </div>
+                                <div class="dropdown-options hidden" id="genre-dropdown">
+                                    <!-- Options populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Languages (Multi-select) -->
+                        <div class="form-group col-6">
+                            <label><i class="fa-solid fa-language icon-prefix"></i> Languages</label>
+                            <div class="custom-multiselect" id="lang-multiselect">
+                                <div class="select-box" onclick="toggleDropdown('lang-dropdown')">
+                                    <div class="selected-text" id="lang-selected-text">Select Languages...</div>
+                                    <i class="fa-solid fa-chevron-down caret"></i>
+                                </div>
+                                <div class="dropdown-options hidden" id="lang-dropdown">
+                                    <!-- Options populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <!-- Content Preference -->
+                        <div class="form-group col-6">
+                            <label for="preference"><i class="fa-solid fa-clapperboard icon-prefix"></i> Recommendation Type</label>
+                            <select id="preference" name="preference">
+                                <option value="Both" selected>Movies & TV Series</option>
+                                <option value="Movies">Movies Only</option>
+                                <option value="Series">TV Series Only</option>
+                            </select>
+                        </div>
+
+                        <!-- Algorithm Selector -->
+                        <div class="form-group col-6">
+                            <label for="algorithm"><i class="fa-solid fa-brain icon-prefix"></i> ML Model Algorithm</label>
+                            <select id="algorithm" name="algorithm">
+                                <option value="KNN" selected>K-Nearest Neighbors (KNN Similarity)</option>
+                                <option value="K-Means">K-Means User Persona Clustering</option>
+                                <option value="Decision Tree">Decision Tree Classifier Model</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    <span>Generate 5 Recommendations</span>
+                    <i class="fa-solid fa-arrow-trend-up btn-icon"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- Loader -->
+        <div class="loader-container hidden" id="loader">
+            <div class="spinner"></div>
+            <p>Running ML models and generating matches...</p>
+        </div>
+
+        <!-- Recommendations Section -->
+        <section class="results-section hidden" id="results-section">
+            <div class="results-header">
+                <h2><i class="fa-solid fa-circle-check"></i> Your Curated Picks</h2>
+                <span class="algorithm-badge" id="algo-badge-display">KNN</span>
+            </div>
+            
+            <div class="recommendations-grid" id="recommendations-grid">
+                <!-- Movie cards populated by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
