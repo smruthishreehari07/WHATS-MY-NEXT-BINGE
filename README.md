@@ -38,7 +38,7 @@ whats-my-next-binge/
 Installation & Running Locally
 1. Clone the repository
 bash
-git clone https://github.com/YOUR-USERNAME/whats-my-next-binge.git
+git clone https://github.com/smruthishreehari07/whats-my-next-binge.git
 cd whats-my-next-binge
 2. Create and activate a virtual environment (recommended)
 bash
